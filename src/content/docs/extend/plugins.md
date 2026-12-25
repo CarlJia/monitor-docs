@@ -38,6 +38,7 @@ ABI v1（`abi_version = 1`）已停用，仅 v2——已安装的 v1 插件**不
 - [plugin.toml（manifest）](/design/plugin-manifest/) — 字段与校验规则
 - [ABI v2 契约](/design/plugin-abi/) — 导出、宿主函数、错误码
 - [面板页面协议](/design/plugin-panel/) — 在面板里画 UI
+- [主题挂载点协议](/design/plugin-theme/) — 向公开主题贡献通用 UI 片段
 - [资源限制](/design/plugin-limits/) — fuel、墙钟、存储上限
 - [上传与生命周期](/design/plugin-lifecycle/) — 从打包到日志
 - [已知约束](/design/plugin-caveats/) — 上线前必看

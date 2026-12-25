@@ -25,6 +25,7 @@ description: 必须导出、宿主函数与错误码。
 | `render_page(ptr, len) -> i32` | manifest 声明 `[page]` 时，面板打开页面时调用，返回值为写入响应缓冲的字节数 |
 | `on_action(ptr, len) -> i32` | manifest 声明 `[page]` 时，面板里的交互（按钮/表单提交）调用 |
 | `on_cleanup(ptr, len) -> i32` | manifest 声明 `[cleanup]` 时，面板里的「清理」按钮调用 |
+| `render_theme_slot(ptr, len) -> i32` | manifest 声明 `[theme]` 时，公开主题按挂载点取片段时调用；与 `render_page` 同样的返回协议 |
 
 ## 宿主函数
 
