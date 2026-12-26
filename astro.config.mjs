@@ -55,6 +55,7 @@ export default defineConfig({
             { label: 'plugin.toml（manifest）', slug: 'design/plugin-manifest' },
             { label: 'ABI v2 契约', slug: 'design/plugin-abi' },
             { label: '面板页面协议', slug: 'design/plugin-panel' },
+            { label: '主题挂载点协议', slug: 'design/plugin-theme' },
             { label: '资源限制', slug: 'design/plugin-limits' },
             { label: '上传与生命周期', slug: 'design/plugin-lifecycle' },
             { label: '已知约束', slug: 'design/plugin-caveats' },

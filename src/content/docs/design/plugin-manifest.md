@@ -14,6 +14,9 @@ subscribes = ["agent_offline", "agent_online", "plugin_expiry_soon"]
 [page]                                # 可选：声明面板里的自定义页面
 title = "财务统计"                    # page.title 在面板导航上显示
 [cleanup]                             # 可选：声明 on_cleanup，由面板「清理」按钮调用
+[theme]                               # 可选：声明公开主题挂载点
+version = 1                              # 主题协议版本，当前只有 1
+slots = ["node.detail", "node.card"]     # v1 支持的挂载点
 
 [[kv]]                            # 可选、可重复：面板「配置」对话框要展示的 kv 字段
 key = "bot_token"                     # kv 的 key，必须与插件里 host_kv_get 读的名字逐字一致
@@ -34,9 +37,10 @@ hint = "向 @BotFather 申请"            # 一句话填写提示；可省
 | `[tick]` | 存在则每小时调度一次 `on_tick` |
 | `[page]` | 存在则面板里出现「页面」入口；`title` 必填 |
 | `[cleanup]` | 存在则面板里出现「清理」按钮，调 `on_cleanup` |
+| `[theme]` | 可选：声明本插件要贡献的公开主题挂载点。`version` 当前只支持 `1`；`slots` 必须非空且是已知的挂载点（`node.detail` / `node.card`）。声明后模块必须导出 `render_theme_slot` |
 | `[[kv]]` | 可选、可重复，最多 64 项。key 非空、不含 `:`、不超 128 字节、不重复、首尾无空白；`required` 的含义只是「点『测试』前应该有值」，**宿主在真实派发里从不检查它**——后台事件旁边没有操作员，一个 400 也无处可给 |
 
-`subscribes` / `[tick]` / `[page]` / `[cleanup]` **至少要有一个**——纯插件不会有任何触达。只声明 `[[kv]]` 不算工作面（它只是面板的展示与预检）。
+`subscribes` / `[tick]` / `[page]` / `[cleanup]` / `[theme]` **至少要有一个**——纯插件不会有任何触达。只声明 `[[kv]]` 不算工作面（它只是面板的展示与预检）。
 
 ## 原文链接
 
